@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Manager - Affectations</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="header-left">
+    <div class="header-title">
+      <div class="h1">Gestion des affectations</div>
+      <div class="subtitle">Manager • Ajouts • Affectations • Récapitulatif</div>
+    </div>
+
+    <!-- Tabs dans le header -->
+    <div class="tabs tabs-header">
+      <button class="tab-btn active" data-tab="tab-add">➕ Ajout éléments</button>
+      <button class="tab-btn" data-tab="tab-assign">🔁 Affectations & récap</button>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <img src="logo.jpeg" alt="AuTop Multiservices" class="app-logo" />
+  </div>
+</header>
+
+
+<div class="container">
+ 
+
+  <div id="msg"></div>
+
+  <!-- TAB 1 : Ajout -->
+  <section id="tab-add" class="tab-panel active">
+    <div class="card">
+      <h2>Ajouter des éléments</h2>
+
+      <h3>➕ Ajouter un site</h3>
+      <div class="row">
+        <div class="field">
+          <label>Nom du site</label>
+          <input id="newSiteName" type="text" placeholder="Ex: Arcs" />
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="addSiteBtn">Ajouter le site</button>
+        </div>
+      </div>
+
+      <hr>
+
+      <h3>➕ Ajouter une voiture</h3>
+      <div class="row">
+        <div class="field">
+          <label>Immatriculation</label>
+          <input id="newCarPlate" type="text" placeholder="Ex: AB 123 AB" />
+        </div>
+        <div class="field" style="max-width:180px;">
+          <label>Nombre de places</label>
+          <input id="newCarSeats" type="number" min="1" placeholder="Ex: 9" />
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="addCarBtn">Ajouter la voiture</button>
+        </div>
+      </div>
+
+      <hr>
+
+      <h3>➕ Ajouter un membre</h3>
+      <div class="row">
+        <div class="field">
+          <label>Prénom</label>
+          <input id="newEmpFirst" type="text" placeholder="Prénom" />
+        </div>
+        <div class="field">
+          <label>Nom</label>
+          <input id="newEmpLast" type="text" placeholder="Nom" />
+        </div>
+        <div class="field">
+          <label>Téléphone</label>
+          <input id="newEmpPhone" type="text" placeholder="Téléphone" />
+        </div>
+        <div class="actions">
+          <label class="checkbox">
+            <input id="newEmpDriver" type="checkbox" />
+            Chauffeur
+          </label>
+          <button class="btn btn-primary" id="addEmpBtn">Ajouter le membre</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 : Affectations + recap -->
+  <section id="tab-assign" class="tab-panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>1) Affecter une voiture à un site</h2>
+
+        <div class="row">
+            <div class="field">
+                <label>Voiture</label>
+                <select id="carForSiteSelect"></select>
+            </div>
+
+            <div class="field">
+                <label>Site</label>
+                <select id="siteSelect"></select>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" id="assignCarToSiteBtn">Affecter voiture → site</button>
+            </div>
+            </div>
+
+
+      <div class="card">
+        <h2>2) Affecter un membre à une voiture</h2>
+
+        <div class="row">
+            <div class="field">
+                <label>Employé</label>
+                <select id="employeeSelect"></select>
+            </div>
+
+            <div class="field">
+                <label>Voiture</label>
+                <select id="carForMemberSelect"></select>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" id="assignMemberBtn">Affecter membre → voiture</button>
+            </div>
+            </div>
+
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <div>
+          <h2 style="margin:0;">Récapitulatif des affectations</h2>
+          <div class="subtitle" style="margin:6px 0 0;">Sites → Voitures → Membres</div>
+        </div>
+        <button class="btn btn-danger" id="resetBtn">Réinitialiser (tout à zéro)</button>
+      </div>
+
+      <div id="recap"></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="manager.js"></script>
+</body>
+</html>
